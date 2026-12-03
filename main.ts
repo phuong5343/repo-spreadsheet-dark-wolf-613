@@ -18,7 +18,7 @@ const tn=v=>cx(v,x=>x,s=>{let m=N.exec(s);return m?+m[1]/(m[2]?100:1):V},x=>+x,0
 const tt=v=>cx(v,x=>""+(x===0?0:Number(x.toPrecision(15))),x=>x,x=>x?"TRUE":"FALSE","");
 const tb=v=>cx(v,x=>x!==0,s=>({TRUE:true,FALSE:false})[s.toUpperCase()]??V,x=>x,false);
 const rk=v=>typeof v=="number"?0:typeof v=="string"?1:2;
-const od=(a,b)=>{if(a===null)a=[0,"",false][rk(b)];if(b===null)b=[0,"",false][rk(a)];let x=rk(a),y=rk(b);if(x!==y)return x<y?-1:1;if(x==1)return(a=a.toLowerCase())<(b=b.toLowerCase())?-1:a>b?1:0;return+a<+b?-1:+a>+b?1:0};
+const od=(a,b)=>{if(a===null)a=[0,"",false][rk(b)];if(b===null)b=[0,"",false][rk(a)];let x=rk(a),y=rk(b);if(x!==y)return x-y;if(x==1)return(a=a.toLowerCase())<(b=b.toLowerCase())?-1:a>b?1:0;return+a<+b?-1:+a>+b?1:0};
 const fi=x=>isFinite(x)?x:U;
 const wh=v=>Z(v)?v:Math.trunc(v);
 const DS=Date.UTC(1899,11,30);
