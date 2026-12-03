@@ -33,7 +33,7 @@ MATCH:a=>{if(a.length<2|a.length>3)return V;let v=ev(a[0]);if(Z(v))return v;if(v
 CONCAT:a=>{let s="";for(let x of a){let q=rc(x);for(let v of q?cs(q):[ev(x)]){let t=tt(v);if(Z(t))return t;s+=t}}return s},
 LEFT:a=>sd(a,!0),RIGHT:a=>sd(a,!1),
 LEN:a=>{let t=a.length-1?V:tt(ev(a[0]));return Z(t)?t:t.length},
-DATE:a=>{if(a.length-3)return V;let w=a.map(wn);for(let n of w)if(Z(n))return n;if(w[0]<1900|w[0]>9999)return U;let s=Math.round((Date.UTC(w[0],w[1]-1,w[2])-DS)/864e5);if(s<61|s>2958465)return U;return s},
+DATE:a=>{if(a.length-3)return V;let w=a.map(wn),e=w.find(Z);if(e)return e;if(w[0]<1900|w[0]>9999)return U;let s=Math.round((Date.UTC(w[0],w[1]-1,w[2])-DS)/864e5);if(s<61|s>2958465)return U;return s},
 YEAR:a=>pt(a,0),MONTH:a=>pt(a,1),DAY:a=>pt(a,2)};
 ["SUM","AVERAGE","MIN","MAX"].forEach((n,i)=>FN[n]=a=>ag(a,i));
 function ev(n){let k=n[0];if(k=="l")return n[1];if(k=="r")return cv(...cc(n[1]));if(k=="g")return V;if(k=="m")return J;if(k=="n"){let v=ev(n[2]),x;return n[1]=="+"?v:(x=tn(v),Z(x)?x:-x||0)}if(k=="p"){let x=tn(ev(n[1]));return Z(x)?x:x/100}if(k=="f")return(FN[n[1]]||(()=>J))(n[2]);return bn(n[1],ev(n[2]),ev(n[3]))}
